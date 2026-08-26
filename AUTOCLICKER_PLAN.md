@@ -299,7 +299,7 @@ Remaining caveats:
   are likewise implemented but never exercised.
 - The optional volume-down kill switch (§6, v1.1) is **not implemented**. It costs an extra
   permission grant and was scoped as v1.1.
-- Compiling is not working. The two questions that decide whether this app is usable at
+- **Compiling is not the same as working.** The two questions that decide whether this app is usable at
   all — §2.1 #5 (does our own overlay eat the tap) and §2.1 #6 (does the target app accept
   injected input) — are answerable only on the device.
 
