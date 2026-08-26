@@ -91,5 +91,6 @@ See [`CLAUDE.md`](CLAUDE.md) for pinned versions and the platform pitfalls worth
 before changing gesture dispatch, and [`AUTOCLICKER_PLAN.md`](AUTOCLICKER_PLAN.md) for the
 design rationale.
 
-> The on-device behaviour has not been verified on real hardware yet — see
-> `AUTOCLICKER_PLAN.md` §9 for exactly what is and is not tested.
+> The build is green and the unit tests pass, but **no on-device behaviour has been
+> verified on real hardware yet** — see `AUTOCLICKER_PLAN.md` §9 for exactly what is and
+> is not tested.

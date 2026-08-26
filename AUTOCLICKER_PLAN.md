@@ -287,16 +287,21 @@ with install instructions.
 
 ### Status
 
-Code for Phases 0–5 is written, with these caveats:
+Code for Phases 0–5 is written. CI is green: `:core:test` passes (28 tests), `:app`
+compiles, and `assembleDebug` produces an installable APK as an Actions artifact — so
+**Phase 0's acceptance criterion is met apart from installing and launching it.**
+
+Remaining caveats:
 
 - Everything in the **manual matrix in §8 is unverified.** No physical device was
   available, and no amount of unit testing substitutes for it. Phase 1's acceptance
-  criterion — taps actually landing — has not been met, only implemented.
+  criterion — taps actually landing — has not been met, only implemented. Phases 2–4
+  are likewise implemented but never exercised.
 - The optional volume-down kill switch (§6, v1.1) is **not implemented**. It costs an extra
   permission grant and was scoped as v1.1.
-- `:core` unit tests pass (28 tests). The `:app` module has not been compiled: Google's
-  Maven repository was unreachable from the build environment, so no Android dependency
-  could be resolved. CI is the first real compile.
+- Compiling is not working. The two questions that decide whether this app is usable at
+  all — §2.1 #5 (does our own overlay eat the tap) and §2.1 #6 (does the target app accept
+  injected input) — are answerable only on the device.
 
 ---
 
