@@ -22,13 +22,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # compileSdk 37 is newer than the runner image ships, so install the
-      # platform explicitly. Build Tools is pinned to 36.0.0 because that is
-      # what AGP 9.3 requires and defaults to - not 37.
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-37 build-tools;36.0.0'
-
+      # No SDK install step: the ubuntu runner image already ships the API 37
+      # platforms and Build Tools 36.0.0. Note that Android now uses minor API
+      # versions - the packages are android-37.0 / android-37.1, and there is
+      # no plain "android-37", so `sdkmanager platforms;android-37` fails.
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Unit tests
@@ -38,7 +35,7 @@ jobs:
         run: ./gradlew :app:assembleDebug --stacktrace
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: autoclicker-debug
           path: app/build/outputs/apk/debug/*.apk
@@ -46,7 +43,7 @@ jobs:
 
       - name: Upload test reports
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: test-reports
           path: |
@@ -72,10 +69,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-37 build-tools;36.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
 

@@ -24,6 +24,7 @@ Every row was checked against a primary source on 2026-08-26. No dynamic version
 | JDK (build) | 21 | AGP 9.3 floor is 17; 21 is better for Gradle |
 | Compose BOM | 2026.08.00 | "Always use the latest Compose BOM version: 2026.08.00" |
 | SDK Build Tools | 36.0.0 | AGP 9.3 minimum *and* default - **not 37** |
+| CI Android SDK | preinstalled | The ubuntu runner image ships API 37 platforms and Build Tools 36.0.0/37.0.0 |
 | androidx.core | 1.19.0 | androidx releases page |
 | androidx.activity | 1.13.0 | androidx releases page |
 | androidx.lifecycle | 2.11.0 | androidx releases page |
@@ -142,5 +143,14 @@ adb shell settings put secure enabled_accessibility_services \
 adb shell settings put secure accessibility_enabled 1
 ```
 
-CI installs `platforms;android-37` and `build-tools;36.0.0` explicitly, because the hosted
-runner image does not ship API 37.
+### Android minor API versions
+
+API levels now carry a minor version. The SDK packages are `platforms;android-37.0`,
+`android-37.1`, `android-37.2-beta3` - **there is no plain `platforms;android-37`**, and
+asking sdkmanager for one fails with "Failed to find package". AGP exposes this as
+`compileSdk` plus an optional `compileSdkMinor`; `compileSdk = 37` alone resolves to
+`android-37.0`.
+
+CI therefore installs nothing: the hosted runner image already ships the API 37 platforms
+and Build Tools 36.0.0. A `sdkmanager` step is not just redundant, it is how this build
+first broke.

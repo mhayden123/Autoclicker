@@ -218,9 +218,12 @@ survives across sessions.
 See `.github/workflows/build.yml`. Notes that turned out to matter:
 
 - The action major tags were verified before pinning.
-- compileSdk 37 is not on the hosted runner image, so the workflow installs
-  `platforms;android-37` explicitly via `android-actions/setup-android`. Build Tools is
-  `36.0.0`, which is what AGP 9.3 requires and defaults to — not 37.
+- This section originally assumed compileSdk 37 would be missing from the hosted runner
+  image and needed an explicit `sdkmanager` install. Both halves were wrong: the image
+  already ships the API 37 platforms and Build Tools 36.0.0, and **there is no package
+  called `platforms;android-37`** — API levels now carry a minor version, so the packages
+  are `android-37.0` / `android-37.1`. Asking for `android-37` is what made the first CI
+  run fail. The workflow now installs nothing.
 - Debug-signed APKs install fine for personal use. A `release` job triggered on `v*` tags
   attaches an APK to a GitHub Release, so installing on the phone is just opening a URL.
   Signing material comes from repo secrets (keystore → base64 → secret → decoded in a
