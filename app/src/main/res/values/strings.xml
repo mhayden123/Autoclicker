@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Autoclicker</string>
+    <string name="service_label">Autoclicker</string>
+    <string name="service_description">Dispatches taps and holds at coordinates you choose. This service never reads screen contents and the app has no network access.</string>
+
+    <string name="notification_channel_name">Autoclicker run</string>
+    <string name="notification_channel_description">Shown while a click run is active, so it can always be stopped.</string>
+    <string name="notification_running_title">Autoclicker is running</string>
+    <string name="notification_stop">Stop</string>
+</resources>
