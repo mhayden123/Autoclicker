@@ -91,6 +91,6 @@ See [`CLAUDE.md`](CLAUDE.md) for pinned versions and the platform pitfalls worth
 before changing gesture dispatch, and [`AUTOCLICKER_PLAN.md`](AUTOCLICKER_PLAN.md) for the
 design rationale.
 
-> The build is green and the unit tests pass, but **no on-device behaviour has been
-> verified on real hardware yet** — see `AUTOCLICKER_PLAN.md` §9 for exactly what is and
-> is not tested.
+> Confirmed working on a real device. The edge cases in the `AUTOCLICKER_PLAN.md` §8
+> matrix — long chained holds, rotation mid-run, a target point under the floating button
+> — have not each been run individually; see §9 for what is and is not verified.

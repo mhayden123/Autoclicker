@@ -287,21 +287,20 @@ with install instructions.
 
 ### Status
 
-Code for Phases 0–5 is written. CI is green: `:core:test` passes (28 tests), `:app`
-compiles, and `assembleDebug` produces an installable APK as an Actions artifact — so
-**Phase 0's acceptance criterion is met apart from installing and launching it.**
+Phases 0–5 are implemented, CI is green (`:core:test` 28 tests, `:app` compiles,
+`assembleDebug` produces an installable APK), and **the app is confirmed working on a real
+device** — it installs, the accessibility service enables, and injected taps land. That
+settles Phase 0 and Phase 1, and answers the two questions in §2.1 #5 and #6 for at least
+one target app.
 
 Remaining caveats:
 
-- Everything in the **manual matrix in §8 is unverified.** No physical device was
-  available, and no amount of unit testing substitutes for it. Phase 1's acceptance
-  criterion — taps actually landing — has not been met, only implemented. Phases 2–4
-  are likewise implemented but never exercised.
+- The rows of the **manual matrix in §8 have not been ticked off individually.** Basic
+  operation is confirmed; the edge cases each still deserve one run before being trusted —
+  the 90 s chained hold across the max-duration boundary, a tap point directly under the
+  floating bubble, rotation mid-run, screen off mid-run, and disabling the service mid-run.
 - The optional volume-down kill switch (§6, v1.1) is **not implemented**. It costs an extra
   permission grant and was scoped as v1.1.
-- **Compiling is not the same as working.** The two questions that decide whether this app is usable at
-  all — §2.1 #5 (does our own overlay eat the tap) and §2.1 #6 (does the target app accept
-  injected input) — are answerable only on the device.
 
 ---
 
